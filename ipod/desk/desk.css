@@ -1,0 +1,304 @@
+/* Desktop-only photographic set. Nothing in this file styles the device internals. */
+@media (min-width: 1024px) and (min-aspect-ratio: 4/3) and (hover: hover) {
+  :root.desk-active {
+    --desk-w: max(100vw, 177.777778vh);
+    --desk-h: max(100vh, 56.25vw);
+    --ipod-w: min(calc(var(--desk-w) * .22), 45vh);
+    background: #c99f66;
+    color-scheme: light;
+  }
+
+  .desk-active body {
+    background: #c99f66;
+    min-height: 100svh;
+  }
+
+  .desk-scene {
+    display: block;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    isolation: isolate;
+  }
+
+  .desk-world {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--desk-w);
+    height: var(--desk-h);
+    transform: translate(-50%, -50%);
+    font-size: calc(var(--desk-w) / 100);
+  }
+
+  .desk-base, .desk-base img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .desk-active .stage {
+    --ipod-w: min(calc(var(--desk-w) * .22), 45vh);
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    min-height: 100svh;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .desk-active .stage > .ipod {
+    position: absolute;
+    left: calc(50% + var(--desk-w) * .08);
+    top: min(calc(50svh + var(--desk-h) * .09), 59svh);
+    margin: 0;
+    transform: translate(-50%, -50%) rotate(-6deg);
+    transform-origin: 50% 50%;
+    filter: drop-shadow(-3px 5px 2px rgb(40 25 9 / .26))
+            drop-shadow(-10px 18px 13px rgb(48 30 8 / .27));
+  }
+
+  /* The phone hint sits under the centred device; on the desk it becomes a
+     small caption at the bottom of the window, worded for a mouse. */
+  .desk-active .gesture-hint {
+    position: fixed;
+    top: auto;
+    bottom: max(14px, 2.2vh);
+    left: 50%;
+    right: auto;
+    z-index: 2;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    transform: translateX(-50%);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgb(28 18 8 / .5);
+    color: rgb(255 250 240 / .9);
+    font-size: .8rem;
+    letter-spacing: .06em;
+  }
+
+  .desk-active .gesture-hint .hint-touch { display: none; }
+  .desk-active .gesture-hint .hint-mouse { display: inline; }
+
+  .desk-prop {
+    position: absolute;
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  .desk-prop picture, .desk-prop img {
+    display: block;
+    width: 100%;
+  }
+
+  .desk-prop img { height: auto; }
+
+  .desk-paper {
+    box-shadow: -.07em .1em .08em rgb(42 25 8 / .35),
+                -.24em .42em .5em rgb(50 28 5 / .19);
+    background: #e9e4d6;
+  }
+
+  .desk-paper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(128deg, rgb(255 255 240 / .09), transparent 26%, rgb(82 56 20 / .04) 83%, rgb(255 255 245 / .13)),
+                repeating-linear-gradient(0deg, transparent 0 2px, rgb(42 33 14 / .018) 2px 3px);
+    box-shadow: inset 0 0 .08em rgb(65 40 11 / .24);
+  }
+
+  .desk-press-q {
+    left: 15%;
+    top: 25%;
+    width: 16%;
+    transform: rotate(-14deg);
+    filter: saturate(.78) brightness(.94);
+  }
+
+  .desk-press-express {
+    left: 25%;
+    top: 33%;
+    width: 20.5%;
+    transform: rotate(10deg);
+    filter: sepia(.15) brightness(.96);
+  }
+
+  .desk-booklet {
+    left: 16%;
+    top: 53%;
+    width: 25%;
+    padding: .12em;
+    transform: rotate(9deg);
+    filter: brightness(.91) sepia(.07);
+  }
+
+  .desk-cd {
+    left: 9.2%;
+    top: 41%;
+    width: 30.5%;
+    aspect-ratio: 1.12;
+    padding: .3em .3em .3em 2.8em;
+    border: .1em solid rgb(202 207 200 / .86);
+    border-radius: .14em;
+    background: linear-gradient(95deg, #151b1c 0%, #363d3d 8%, #141717 8.8%, #a7ada1 9.2%, #ccd0c3 10%, #777c75 11%, #c3c8bb 100%);
+    box-shadow: inset .05em .06em .12em rgb(255 255 255 / .8),
+                -.13em .17em .08em rgb(40 25 8 / .6),
+                -.38em .6em .55em rgb(43 24 6 / .3);
+    transform: rotate(-9deg);
+  }
+
+  .desk-cd picture, .desk-cd img {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .desk-cd::before {
+    content: "";
+    position: absolute;
+    inset: .18em auto .18em .25em;
+    width: 2.2em;
+    background: repeating-linear-gradient(90deg, transparent 0 .09em, rgb(255 255 255 / .17) .09em .15em, rgb(0 0 0 / .4) .15em .2em);
+    border-inline: .05em solid rgb(255 255 255 / .4);
+  }
+
+  .desk-cd::after {
+    content: "";
+    position: absolute;
+    inset: -.025em;
+    border-radius: .12em;
+    background: linear-gradient(134deg, rgb(255 255 255 / .22), transparent 31%, transparent 62%, rgb(255 255 255 / .09) 63%, transparent 64%),
+                linear-gradient(93deg, transparent 10%, rgb(255 255 255 / .22) 10.3%, transparent 10.8%),
+                repeating-linear-gradient(171deg, transparent 0 4em, rgb(255 255 255 / .09) 4.01em 4.03em, transparent 4.05em 7em);
+    box-shadow: inset .08em .08em .05em rgb(255 255 255 / .75),
+                inset -.1em -.1em .07em rgb(0 0 0 / .45);
+  }
+
+  .desk-cd-title {
+    position: absolute;
+    left: .85em;
+    bottom: .8em;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: #d7d8ce;
+    font: 600 .42em/1.1 Arial, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .desk-print {
+    padding: .5em .5em 1.8em;
+    background: linear-gradient(125deg, #f6f3e9, #e8e3d5);
+    border: .025em solid rgb(81 59 26 / .2);
+  }
+
+  .desk-print img {
+    aspect-ratio: 640 / 425;
+    object-fit: cover;
+    filter: saturate(.84) contrast(.95) sepia(.05);
+  }
+
+  .desk-print figcaption {
+    padding-top: .5em;
+    font: italic .59em/1.1 Georgia, serif;
+    color: #5c5a54;
+    transform: rotate(-1deg);
+  }
+
+  .desk-print-back {
+    left: 76.4%;
+    top: 35.5%;
+    width: 20.3%;
+    transform: rotate(-3deg);
+  }
+
+  .desk-print-one {
+    left: 74.5%;
+    top: 35%;
+    width: 21.4%;
+    transform: rotate(9deg);
+  }
+
+  .desk-print-two {
+    left: 74%;
+    top: 59.2%;
+    width: 21.5%;
+    transform: rotate(-7deg);
+  }
+
+  .desk-ticket {
+    left: 71%;
+    top: 83%;
+    width: 23.8%;
+    min-height: 8.2em;
+    padding: 1.05em 5.1em 1em 1.1em;
+    color: #3c3330;
+    background: linear-gradient(105deg, #e3d6b7, #ece1c6 48%, #d8c9a6);
+    border-block: .1em solid #786750;
+    transform: rotate(6deg);
+    font-family: "Courier New", monospace;
+  }
+
+  .desk-ticket::before {
+    content: "";
+    position: absolute;
+    inset: 0 4.5em 0 auto;
+    border-left: .07em dashed rgb(70 52 28 / .6);
+  }
+
+  .desk-ticket small {
+    display: block;
+    font-size: .58em;
+    line-height: 1.45;
+    letter-spacing: .08em;
+  }
+
+  .desk-ticket strong {
+    display: block;
+    margin-block: .15em;
+    font-family: Georgia, serif;
+    font-size: 1.47em;
+    font-weight: 700;
+    line-height: .98;
+  }
+
+  .desk-ticket-date {
+    margin-top: .8em;
+    font-weight: 700;
+  }
+
+  .desk-ticket-stamp {
+    position: absolute;
+    right: .55em;
+    top: 2.1em;
+    width: 4.2em;
+    border: .12em double #85432e;
+    padding: .38em .1em;
+    color: #85432e;
+    transform: rotate(-12deg);
+    font: 700 .77em/1.05 "Courier New", monospace;
+    text-align: center;
+    letter-spacing: .1em;
+    opacity: .84;
+  }
+
+  .desk-cable {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    z-index: 2;
+  }
+}
