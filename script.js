@@ -10,6 +10,11 @@ const countEl = document.querySelector("#interest-count");
 const counterEl = document.querySelector("#interest-counter");
 const countLabel = document.querySelector("#interest-label");
 const copyLink = document.querySelector("[data-copy-link]");
+const pressingGift = document.querySelector("#pressing-gift");
+const pressingNote = document.querySelector("#pressing-note");
+const pressingPlay = document.querySelector("#pressing-play");
+const pressingCopy = document.querySelector("#pressing-copy");
+const pressingCopyNote = document.querySelector("#pressing-copy-note");
 const themeButtons = Array.from(document.querySelectorAll("[data-theme-choice]"));
 const noteCards = Array.from(document.querySelectorAll("[data-note-index]"));
 const noteLightbox = document.querySelector(".note-lightbox");
@@ -21,7 +26,7 @@ const pressCards = Array.from(document.querySelectorAll("[data-press-index]"));
 
 const storageKey = "making-history-vinyl-interest";
 const themeStorageKey = "making-history-theme";
-// Vinyl interest list: Supabase project "making-history". This public key can only call the two list functions;
+// Vinyl interest list: Supabase project "making-history". This public key can call the public list/pressing functions;
 // it cannot read the emails.
 const interestApi = "https://pxdbewtikunsjuwmmzxi.supabase.co/rest/v1/rpc";
 const interestKey = "sb_publishable_KIk92v1qAecFYP2Zxat2iQ_6fIfX1rd";
@@ -90,8 +95,45 @@ async function callInterest(name, payload) {
     body: JSON.stringify(payload),
   });
   const result = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(result?.message || `HTTP ${response.status}`);
-  return Number(result);
+  if (!response.ok) {
+    const error = new Error(result?.message || `HTTP ${response.status}`);
+    error.status = response.status;
+    error.code = result?.code;
+    throw error;
+  }
+  return result;
+}
+
+async function registerInterest(email) {
+  try {
+    return await callInterest("register_vinyl_interest_v2", { p_email: email });
+  } catch (error) {
+    // Cached deployments can meet a backend that has not gained v2 yet.
+    if (error.status !== 404 && error.code !== "PGRST202") throw error;
+    const total = await callInterest("register_vinyl_interest", { p_email: email });
+    return { total };
+  }
+}
+
+function hidePressingGift() {
+  pressingGift.hidden = true;
+  pressingPlay.removeAttribute("href");
+  pressingNote.textContent = "";
+  pressingCopyNote.textContent = "";
+}
+
+function revealPressingGift(result) {
+  // Never manufacture a link from an incomplete or unexpected response.
+  if (!Number.isSafeInteger(result.number) || result.number < 1 ||
+      typeof result.token !== "string" ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(result.token)) return;
+  pressingNote.textContent = result.existing
+    ? `You're already on the list. Here's your test pressing, No. ${result.number}, again.`
+    : `A little thank-you: your test pressing, No. ${result.number}, is ready to play.`;
+  pressingPlay.href = `https://making-history-test-pressing.vercel.app/#t=${encodeURIComponent(result.token)}`;
+  pressingGift.hidden = false;
+  pressingGift.focus({ preventScroll: true });
+  pressingGift.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "nearest" });
 }
 
 function renderCounter(count, animate = false) {
@@ -117,7 +159,7 @@ function renderCounter(count, animate = false) {
 
 function loadCounter() {
   callInterest("vinyl_interest_count", {})
-    .then((count) => renderCounter(count))
+    .then((count) => renderCounter(Number(count)))
     .catch(() => {
       // Leave the counter hidden rather than show a wrong number.
     });
@@ -249,19 +291,33 @@ form?.addEventListener("submit", async (event) => {
 
   const button = form.querySelector('button[type="submit"]');
   if (button) button.disabled = true;
+  hidePressingGift();
   note.textContent = "Adding you to the list…";
   try {
-    const count = await callInterest("register_vinyl_interest", { p_email: email });
-    renderCounter(count, true);
+    const result = await registerInterest(email);
+    if (!result || !Number.isSafeInteger(result.total) || result.total < 0) throw new Error("Unexpected list response");
+    renderCounter(result.total, true);
     note.textContent = "Thank you! You're on the list. We'll email you when the pre-order goes live.";
     form.reset();
     celebrate(button);
+    revealPressingGift(result);
   } catch (error) {
     note.textContent = /invalid email/i.test(error.message)
       ? "That email address doesn't look quite right. Please check it and try again."
       : "Sorry, that didn't go through. Please try again in a moment.";
   } finally {
     if (button) button.disabled = false;
+  }
+});
+
+pressingCopy?.addEventListener("click", async () => {
+  if (!pressingPlay.hasAttribute("href")) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(pressingPlay.href);
+    pressingCopyNote.textContent = "Your test pressing link is copied.";
+  } catch {
+    pressingCopyNote.textContent = "Couldn't copy automatically. Press and hold or right-click ‘Play your test pressing’ to copy the link.";
   }
 });
 
