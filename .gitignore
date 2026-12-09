@@ -1,5 +1,7 @@
 __pycache__/
 *.py[cod]
 .vercel/
-.env*.local
+.env*
 test-output/
+qa-output/
+node_modules/

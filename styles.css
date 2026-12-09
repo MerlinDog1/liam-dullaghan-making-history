@@ -608,6 +608,69 @@ h2 {
   line-height: 1.45;
 }
 
+.pressing-gift {
+  grid-column: 1 / -1;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  scroll-margin-block: 100px 24px;
+}
+
+.pressing-gift[hidden] {
+  display: none;
+}
+
+.pressing-gift:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.pressing-gift .eyebrow {
+  margin: 0 0 10px;
+}
+
+.pressing-note {
+  margin: 0 0 20px;
+  color: var(--ink);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.pressing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pressing-gift .pressing-actions .button-secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.pressing-gift .form-note {
+  color: var(--muted);
+}
+
+.pressing-gift .form-note:empty {
+  display: none;
+}
+
+.pressing-gift .form-note:not(:empty) {
+  margin-top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressing-gift .button {
+    transition: none;
+  }
+
+  .pressing-gift .button:hover {
+    transform: none;
+  }
+}
+
 .counter {
   display: grid;
   gap: 4px;
