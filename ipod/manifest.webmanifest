@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Demos & Outtakes — pocket player",
+  "short_name": "Demos & Outtakes",
+  "description": "Demos, early versions and live cuts from Liam Dullaghan. A little time machine.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#222827",
+  "theme_color": "#222827",
+  "icons": [
+    { "src": "icons/player-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/player-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

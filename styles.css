@@ -1050,6 +1050,110 @@ body.light-mode .song-demo video {
   transform: scale(1.04);
 }
 
+/* ─── Pocket player link ───────────────────────────────────── */
+.player-section {
+  border-top: 1px solid var(--line);
+  padding: clamp(56px, 7vw, 96px) clamp(20px, 6vw, 88px);
+  background:
+    radial-gradient(circle at 22% 50%, var(--accent-glow), transparent 34%),
+    var(--bg);
+}
+
+.player-card {
+  display: grid;
+  grid-template-columns: clamp(150px, 15vw, 210px) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 80px);
+  align-items: center;
+  width: min(100%, 1080px);
+  margin-inline: auto;
+}
+
+.player-card-device {
+  display: block;
+  justify-self: center;
+  width: 100%;
+  transform: rotate(-4deg);
+  transition: transform 220ms ease;
+}
+
+.player-card-device img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter:
+    drop-shadow(0 2px 3px rgb(0 0 0 / 0.36))
+    drop-shadow(0 22px 30px rgb(0 0 0 / 0.5));
+}
+
+.player-card:hover .player-card-device {
+  transform: rotate(-2deg) translateY(-4px);
+}
+
+.player-card-kicker {
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: clamp(0.82rem, 1.4vw, 1.08rem);
+  font-weight: 950;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.player-card-copy h2 {
+  max-width: 13ch;
+  margin-bottom: 18px;
+  font-size: clamp(2.3rem, 5vw, 4.6rem);
+}
+
+.player-card-text {
+  max-width: 40ch;
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.14rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+body.light-mode .player-card-device img {
+  filter:
+    drop-shadow(0 2px 3px rgb(67 54 35 / 0.24))
+    drop-shadow(0 20px 28px rgb(67 54 35 / 0.26));
+}
+
+@media (max-width: 640px) {
+  .player-card {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+  }
+
+  .player-card-device {
+    margin-top: 6px;
+  }
+
+  .player-card-kicker {
+    margin-bottom: 10px;
+  }
+
+  .player-card-copy h2 {
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+  }
+
+  .player-card-text {
+    margin-bottom: 20px;
+    font-size: 0.98rem;
+  }
+
+  .player-card-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-card-device {
+    transition: none;
+  }
+}
+
 /* ─── Lyrics and press ─────────────────────────────────────── */
 .lyrics-section,
 .press-section {

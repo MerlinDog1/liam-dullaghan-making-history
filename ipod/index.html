@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#222827">
+  <meta name="description" content="A little time machine. Liam Dullaghan's demos, early versions and live cuts, on a player you remember.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Demos &amp; Outtakes">
+  <title>Demos &amp; Outtakes — pocket player</title>
+  <link rel="icon" href="./icons/player.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preload" href="./fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./player.css">
+  <script src="./player.js" defer></script>
+</head>
+<body>
+  <div class="desk-scene" aria-hidden="true"></div>
+  <main class="stage">
+    <div class="ipod" id="ipod" data-finish="white" data-screen="color" aria-label="Demos &amp; Outtakes music player">
+      <div class="face-shine" aria-hidden="true"></div>
+      <div class="screen-bezel">
+        <div class="screen" id="screen">
+          <header class="status-bar">
+            <span class="play-status" id="play-status" aria-label="Paused"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg></span>
+            <span id="screen-title">iPod</span>
+            <span class="battery" id="battery" aria-label="Battery full"><span class="battery-fill"></span><span class="battery-bolt" hidden>ϟ</span></span>
+          </header>
+          <div class="views" id="views"><section class="screen-page"><p class="screen-message">Demos &amp; Outtakes<br><small>Loading your music…</small></p></section></div>
+          <div class="scroll-overlay" id="scroll-overlay" hidden aria-hidden="true"></div>
+          <div class="volume-overlay" id="volume-overlay" hidden><div class="volume-title" id="volume-title">Volume</div><div class="volume-meter"><span id="volume-fill"></span></div></div>
+          <div class="toast" id="toast" hidden role="status"></div>
+          <div class="lcd-glass" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="click-wheel" id="wheel" role="group" aria-label="Click wheel. Rotate to scroll, press the centre to select.">
+        <button class="wheel-button menu-button" data-action="menu" aria-label="Menu, go back">MENU</button>
+        <button class="wheel-button next-button" data-action="next" aria-label="Next track. Hold to fast-forward"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M1 2l10 7L1 16zm11 0l10 7-10 7zm12 0h3v14h-3z"/></svg></button>
+        <button class="wheel-button play-button" data-action="play" aria-label="Play or pause. Hold to sleep"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M3 2l10 7-10 7zm15 0h3v14h-3zm6 0h3v14h-3z"/></svg></button>
+        <button class="wheel-button previous-button" data-action="previous" aria-label="Previous track. Hold to rewind"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M29 2l-10 7 10 7zm-11 0L8 9l10 7zM3 2h3v14H3z"/></svg></button>
+        <button class="centre-button" data-action="select" aria-label="Select. In Now Playing, press to scrub or read lyrics"></button>
+      </div>
+    </div>
+    <p class="gesture-hint" id="gesture-hint"><span class="hint-touch">Turn the wheel. Press the centre.</span><span class="hint-mouse">Scroll or drag the wheel. Click the centre.</span></p>
+  </main>
+  <audio id="audio" preload="metadata" playsinline></audio>
+  <p class="sr-only" id="announcement" aria-live="polite"></p>
+  <noscript><div class="no-script">This player needs JavaScript. <a href="../">Back to the album</a></div></noscript>
+  <script>
+    // Desk scene: wide mouse screens only. Phones never download its CSS, JS or images.
+    (() => {
+      const desktop = matchMedia('(min-width: 1024px) and (min-aspect-ratio: 4/3) and (hover: hover)');
+      let started = false;
+      function loadDesk() {
+        if (!desktop.matches || started) return;
+        started = true;
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = './desk/desk.css';
+        css.onload = () => {
+          const js = document.createElement('script');
+          js.src = './desk/desk.js';
+          document.head.append(js);
+        };
+        document.head.append(css);
+      }
+      desktop.addEventListener('change', loadDesk);
+      loadDesk();
+    })();
+  </script>
+</body>
+</html>

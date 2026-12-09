@@ -1,0 +1,86 @@
+position,reverbnationId,title,slug,kind,versionOf,coverOf,lyrics,lyricsNote,album,artist,explicit,genre,pageIndex
+1,1485242,Hey Romeo,hey-romeo,early-version,Radio Verona,,lyrics/radio-verona.txt,Album lyrics. This early version may differ.,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,30
+2,1491087,New Barcelona,new-barcelona,early-version,New Barcelona,,lyrics/new-barcelona.txt,Album lyrics. This early version may differ.,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,62
+3,1490614,Ribbons & Shreds Demo,ribbons-and-shreds-demo,early-version,Ribbons & Shreds,,lyrics/ribbons-and-shreds.txt,Album lyrics. This early version may differ.,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,53
+4,1490679,Leaves on the Line - Demo,leaves-on-the-line-demo,early-version,Leaves on the Line,,lyrics/leaves-on-the-line.txt,Album lyrics. This early version may differ.,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,54
+5,1492114,It's You or Me Cried the Moon,its-you-or-me-cried-the-moon,early-version,"It's You or Me, Cried the Moon",,lyrics/its-you-or-me-cried-the-moon.txt,Album lyrics. This early version may differ.,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,63
+6,1495592,I Don't Want a Real World,i-dont-want-a-real-world,early-version,I Don't Want a Real World,,lyrics/i-dont-want-a-real-world.txt,Album lyrics. This early version may differ.,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,66
+7,1485293,I Don't Think of You All the Time,i-dont-think-of-you-all-the-time,early-version,I Don't Think of You All the Time,,lyrics/i-dont-think-of-you-all-the-time.txt,Album lyrics. This early version may differ.,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,35
+8,1481197,If I Could Go Back I Would Change Everything,if-i-could-go-back-i-would-change-everything,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,1
+9,1481187,Trains Always Mean Goodbye,trains-always-mean-goodbye,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,2
+10,1481249,Still,still,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,3
+11,1481186,The Saddest Clown,the-saddest-clown,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,4
+12,1481191,"It's Life Jim Reeves, but Not as We Know It",its-life-jim-reeves-but-not-as-we-know-it,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,5
+13,1481205,Early Life & Initial Success,early-life-and-initial-success,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,6
+14,1485267,Doorways Dressed as Guillotines,doorways-dressed-as-guillotines,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,7
+15,1481214,The End of the Line,the-end-of-the-line,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,8
+16,1481669,One Sad Christmas Eve,one-sad-christmas-eve,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,9
+17,1481221,Fan Fiction,fan-fiction,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,10
+18,1481224,This Is a Moon Landing,this-is-a-moon-landing,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,11
+19,1481226,Every Time I Paint the Town Black,every-time-i-paint-the-town-black,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,12
+20,1481228,Quarantine,quarantine,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,13
+21,1481673,A Secret to Keep,a-secret-to-keep,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,14
+22,1481676,My Favourite Kind of Weather,my-favourite-kind-of-weather,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,15
+23,1481682,"Lois, Pour Me a Drink",lois-pour-me-a-drink,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,16
+24,1481686,It's a Dream Boat,its-a-dream-boat,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,17
+25,1481705,Always on My Mind - Willie Nelson,always-on-my-mind-willie-nelson,cover,,Willie Nelson,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,18
+26,1481713,"Holland, 1945 - Neutral Milk Hotel Cover",holland-1945-neutral-milk-hotel-cover,cover,,Neutral Milk Hotel,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,19
+27,1481723,Blue Moon - Big Star Cover,blue-moon-big-star-cover,cover,,Big Star,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,20
+28,1481728,Hallelujah - Leonard Cohen Cover,hallelujah-leonard-cohen-cover,cover,,Leonard Cohen,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,21
+29,1481732,Melanoleuca,melanoleuca,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,22
+30,1481742,Sleeping in the Ground,sleeping-in-the-ground,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,23
+31,1481747,When I Close Both My Eyes,when-i-close-both-my-eyes,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,24
+32,1481751,Try to Count the Wounded as They Fall,try-to-count-the-wounded-as-they-fall,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,25
+33,1481755,If Not Tonight Then When,if-not-tonight-then-when,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,26
+34,1481758,All Around the Houses,all-around-the-houses,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,27
+35,1482349,I Was Young and I Didn't Know,i-was-young-and-i-didnt-know,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,28
+36,1482406,Between the Moon and the Stars,between-the-moon-and-the-stars,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,29
+37,1485259,Are You Coming Out or Staying In,are-you-coming-out-or-staying-in,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,31
+38,1485271,Hold Tight Part 1,hold-tight-part-1,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,32
+39,1485274,Hold Tight (Parts 2 & 3),hold-tight-parts-2-and-3,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,33
+40,1485286,You're the Most Beautiful Girl I've Ever Seen in Real Life,youre-the-most-beautiful-girl-ive-ever-seen-in-real-life,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,34
+41,1485311,Intermission,intermission,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,36
+42,1487003,"Cupid, Your Secret's Safe with Me",cupid-your-secrets-safe-with-me,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,37
+43,1487026,Tapes of Suicide,tapes-of-suicide,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,38
+44,1487049,Fresh Young Mouth - Chris Mills Cover,fresh-young-mouth-chris-mills-cover,cover,,Chris Mills,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,39
+45,1487134,Fingerprints,fingerprints,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,40
+46,1487146,The City Left Him Black & Blue,the-city-left-him-black-and-blue,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,41
+47,1487173,Recent History,recent-history,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,42
+48,1487187,Albino Rabbit,albino-rabbit,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,43
+49,1487232,Her Broken Bones Beside Me,her-broken-bones-beside-me,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,44
+50,1487262,Jumping Ships,jumping-ships,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,45
+51,1487286,If Wandering Was My Disease,if-wandering-was-my-disease,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,46
+52,1487300,First One to Die,first-one-to-die,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,47
+53,1487312,Abort,abort,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,48
+54,1487343,We Are Losing Them,we-are-losing-them,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,49
+55,1487703,I Wish I Was a Bomb - Chris Mills Cover,i-wish-i-was-a-bomb-chris-mills-cover,cover,,Chris Mills,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,50
+56,1487719,"Jens, What's German for ""Will This Do?""",jens-whats-german-for-will-this-do,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,51
+57,1487738,Sweet & Low,sweet-and-low,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,52
+58,1490720,Days Like These,days-like-these,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,55
+59,1490741,Flyers,flyers,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,56
+60,1490760,Crumbleland,crumbleland,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,57
+61,1490994,Sick & Yellow,sick-and-yellow,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,58
+62,1491032,Sleeping In - Postal Service Cover,sleeping-in-postal-service-cover,cover,,The Postal Service,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,59
+63,1491048,Age of the Motorist,age-of-the-motorist,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,60
+64,1491066,Oh Little Moon,oh-little-moon,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,61
+65,1492142,It's Only Real If You Believe It,its-only-real-if-you-believe-it,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,64
+66,1495584,How Can I Miss You Still,how-can-i-miss-you-still,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,65
+67,1495609,If Where You Fall Is Where You Lie,if-where-you-fall-is-where-you-lie,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,67
+68,1495657,One Day When You Far Away,one-day-when-you-far-away,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,68
+69,1495672,Live in Oslo Part 1,live-in-oslo-part-1,live,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,69
+70,1495688,Live in Oslo Part 2,live-in-oslo-part-2,live,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,70
+71,1495692,Live in Oslo Part 3,live-in-oslo-part-3,live,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,71
+72,1495721,Live in Oslo Part 4,live-in-oslo-part-4,live,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,72
+73,1498531,Live in Oslo Part 5,live-in-oslo-part-5,live,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,73
+74,1498553,Live in Oslo Part 6,live-in-oslo-part-6,live,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,74
+75,1498578,Live in Oslo Part 7,live-in-oslo-part-7,live,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,75
+76,1498643,Live in Oslo Part 8,live-in-oslo-part-8,live,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,76
+77,1498689,Live in Oslo Part 9,live-in-oslo-part-9,live,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,77
+78,1498750,Black Spring,black-spring,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,78
+79,1498765,Cupcake,cupcake,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,79
+80,1498786,Golden Gaslight Night,golden-gaslight-night,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,80
+81,1498803,How Can I Miss You Still,how-can-i-miss-you-still-1498803,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,81
+82,1498848,I Fell in Love with a Girl from Desborough,i-fell-in-love-with-a-girl-from-desborough,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,82
+83,1498875,She Reads Your Letters,she-reads-your-letters,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,83
+84,1498890,"Oh Baby, You Really Are the Bomb",oh-baby-you-really-are-the-bomb,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,84
+85,1498926,Winterbourne,winterbourne,original,,,,,demos-and-outtakes,Liam Dullaghan,false,Singer/Songwriter,85

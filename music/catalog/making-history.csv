@@ -1,0 +1,17 @@
+number,title,slug,explicit,genre,lyrics
+1,Radio Verona,radio-verona,false,Singer/Songwriter,lyrics/radio-verona.txt
+2,What If We Win,what-if-we-win,false,Singer/Songwriter,lyrics/what-if-we-win.txt
+3,Choirs of Angels Sang,choirs-of-angels-sang,false,Singer/Songwriter,lyrics/choirs-of-angels-sang.txt
+4,New Barcelona,new-barcelona,false,Singer/Songwriter,lyrics/new-barcelona.txt
+5,Ribbons & Shreds,ribbons-and-shreds,false,Singer/Songwriter,lyrics/ribbons-and-shreds.txt
+6,Paradise Beach,paradise-beach,false,Singer/Songwriter,lyrics/paradise-beach.txt
+7,I Fell Through the Night Like a Stone,i-fell-through-the-night-like-a-stone,false,Singer/Songwriter,lyrics/i-fell-through-the-night-like-a-stone.txt
+8,I'm Just Fucked Without You,im-just-fucked-without-you,true,Singer/Songwriter,lyrics/im-just-fucked-without-you.txt
+9,Rotten Apples,rotten-apples,false,Singer/Songwriter,lyrics/rotten-apples.txt
+10,Leaves on the Line,leaves-on-the-line,false,Singer/Songwriter,lyrics/leaves-on-the-line.txt
+11,Making History,making-history,false,Singer/Songwriter,lyrics/making-history.txt
+12,"It's You or Me, Cried the Moon",its-you-or-me-cried-the-moon,false,Singer/Songwriter,lyrics/its-you-or-me-cried-the-moon.txt
+13,A Light on Shakespeare Road,a-light-on-shakespeare-road,false,Singer/Songwriter,lyrics/a-light-on-shakespeare-road.txt
+14,I Don't Want a Real World,i-dont-want-a-real-world,false,Singer/Songwriter,lyrics/i-dont-want-a-real-world.txt
+15,For Every Heart an Arrow,for-every-heart-an-arrow,false,Singer/Songwriter,lyrics/for-every-heart-an-arrow.txt
+16,I Don't Think of You All the Time,i-dont-think-of-you-all-the-time,false,Singer/Songwriter,lyrics/i-dont-think-of-you-all-the-time.txt
