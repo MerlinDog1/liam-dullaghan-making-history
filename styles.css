@@ -1211,6 +1211,17 @@ body.light-mode .player-card-device img {
   }
 }
 
+@media (max-width: 360px) {
+  .player-card {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .player-card-copy h2 {
+    font-size: 1.8rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .player-card-device {
     transition: none;

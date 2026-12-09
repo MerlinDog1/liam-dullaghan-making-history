@@ -1,7 +1,6 @@
-/* Integrated page check: the real player on the desk scene, plus the phone
-   page staying desk-free. Run against a root-level HTTP server:
+/* Integrated page check: one centred device on every screen, with no desk assets. Run against a root-level HTTP server:
      python3 -m http.server 4293 --bind 127.0.0.1
-     PLAYER_BASE=http://127.0.0.1:4293 node ipod/tests/desk-integration-check.cjs */
+     PLAYER_BASE=http://127.0.0.1:4293 node ipod/tests/device-integration-check.cjs */
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
@@ -14,12 +13,10 @@ const results = [], errors = [];
 const ok = (name, detail) => { results.push({ name, pass: true, detail }); console.log('PASS', name, detail === undefined ? '' : JSON.stringify(detail)); };
 const active = '.screen-page:not([aria-hidden="true"])';
 
-async function deskReady(page) {
-  await page.waitForSelector('html.desk-active');
+async function deviceReady(page) {
   await page.waitForSelector('.menu-row');
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await Promise.all([...document.querySelectorAll('.desk-scene img')].map(img => img.decode().catch(() => {})));
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   });
   await page.waitForTimeout(400);
@@ -31,13 +28,6 @@ function geometry() {
   const hint = document.querySelector('.gesture-hint');
   const hintBox = hint.getBoundingClientRect();
   const hintStyle = getComputedStyle(hint);
-  const plug = document.querySelector('.desk-cable [data-plug]');
-  const plugBox = plug ? plug.getBoundingClientRect() : null;
-  // Where the jack is on the rotated device: rotate the top-edge point about the centre.
-  const m = new DOMMatrix(getComputedStyle(device).transform);
-  const jackX = parseFloat(getComputedStyle(device).getPropertyValue('--desk-jack-x')) || .16;
-  const lx = (jackX - .5) * device.offsetWidth, ly = (.003 - .5) * device.offsetHeight;
-  const jack = { x: box.left + box.width / 2 + m.a * lx + m.c * ly, y: box.top + box.height / 2 + m.b * lx + m.d * ly };
   const label = document.querySelector('.screen-page:not([aria-hidden="true"]) .row-label');
   const labelSize = label ? label.getBoundingClientRect().height : 0;
   return {
@@ -46,9 +36,8 @@ function geometry() {
     device: box.toJSON(), deviceWidth: device.offsetWidth,
     transform: getComputedStyle(device).transform,
     hint: { visible: hintStyle.display !== 'none' && hintStyle.visibility !== 'hidden' && Number(hintStyle.opacity) > 0, box: hintBox.toJSON() },
-    plug: plugBox && plugBox.toJSON(), jack,
     rowHeight: labelSize,
-    deskChildren: document.querySelector('.desk-scene').childElementCount,
+    deskChildren: document.querySelectorAll('.desk-scene').length,
   };
 }
 
@@ -70,22 +59,24 @@ function geometry() {
         bytes.total += length; if (response.url().includes('/desk/')) bytes.desk += length;
       });
       await page.goto(`${base}/ipod/`);
-      await deskReady(page);
+      await deviceReady(page);
       const g = await page.evaluate(geometry);
       assert.equal(g.sw, g.w, 'no horizontal scroll'); assert.equal(g.sh, g.h, 'no vertical scroll');
       assert(g.device.left >= 0 && g.device.top >= 0 && g.device.right <= g.w && g.device.bottom <= g.h, `device inside viewport ${JSON.stringify(g.device)}`);
-      assert(g.deskChildren > 0, 'desk scene mounted');
-      assert(g.plug, 'earbud plug drawn');
-      // The plug's connector end must sit on the rotated device's jack point (within a few px).
-      assert(g.jack.x >= g.plug.left - 4 && g.jack.x <= g.plug.right + 4 && g.jack.y >= g.plug.top - 4 && g.jack.y <= g.plug.bottom + 4, `plug meets the jack ${JSON.stringify({ plug: g.plug, jack: g.jack })}`);
+      assert.equal(g.deskChildren, 0, 'no desk scene mounted');
+      assert.equal(g.transform, 'none', 'device is unrotated');
+      assert(Math.abs(g.device.left + g.device.width / 2 - g.w / 2) < 1, 'centred horizontally');
+      assert(Math.abs(g.device.top + g.device.height / 2 - g.h / 2) < 1, 'centred vertically');
+      assert.equal(g.deviceWidth, 400, 'shared 25rem maximum is readable on desktop');
+      assert.equal(bytes.desk, 0, 'no desk resources downloaded');
       if (g.hint.visible) {
         assert(g.hint.box.bottom <= g.h && g.hint.box.top >= 0, 'hint on screen');
         const overlapsDevice = !(g.hint.box.right < g.device.left || g.hint.box.left > g.device.right || g.hint.box.bottom < g.device.top || g.hint.box.top > g.device.bottom);
         assert(!overlapsDevice, `hint does not overlap the device ${JSON.stringify(g.hint.box)}`);
       }
       assert(g.rowHeight >= 13, `menu text readable, row label ${g.rowHeight}px`);
-      await page.screenshot({ path: path.join(out, `desk-${w}x${h}.png`) });
-      ok(`${w}×${h}: desk mounted, device on screen, no scroll, plug on the jack`, { device: g.device, deviceWidth: g.deviceWidth, rowLabelPx: g.rowHeight, hint: g.hint.visible ? g.hint.box : 'hidden', kB: Math.round(bytes.total / 1024), deskKB: Math.round(bytes.desk / 1024) });
+      await page.screenshot({ path: path.join(out, `ipod-${w}x${h}.png`) });
+      ok(`${w}×${h}: centred device, no desk, no scroll`, { device: g.device, deviceWidth: g.deviceWidth, rowLabelPx: g.rowHeight, hint: g.hint.visible ? g.hint.box : 'hidden', kB: Math.round(bytes.total / 1024), deskKB: Math.round(bytes.desk / 1024) });
       if (w === 1920) { assert(bytes.total < 1.6 * 1024 * 1024, `1920 page weight ${bytes.total}`); ok('1920 total transfer under 1.6 MB (audio excluded)', Math.round(bytes.total / 1024) + ' kB'); }
 
       if (w === 1440) {
@@ -97,14 +88,14 @@ function geometry() {
         await page.mouse.move(cx + r, cy); await page.mouse.wheel(0, 120); await page.waitForTimeout(350);
         const afterScroll = await selected();
         assert.notEqual(afterScroll, start, 'scroll wheel moves the selection');
-        ok('Mouse scroll over the rotated wheel moves the selection', { start, afterScroll });
+        ok('Mouse scroll over the wheel moves the selection', { start, afterScroll });
         const at = deg => ({ x: cx + Math.cos(deg * Math.PI / 180) * r, y: cy + Math.sin(deg * Math.PI / 180) * r });
         let p = at(-90); await page.mouse.move(p.x, p.y); await page.mouse.down();
         for (let deg = -85; deg <= -90 + 75; deg += 5) { p = at(deg); await page.mouse.move(p.x, p.y); }
         await page.mouse.up(); await page.waitForTimeout(350);
         const afterDrag = await selected();
         assert.notEqual(afterDrag, afterScroll, 'mouse drag around the wheel moves the selection');
-        ok('Mouse drag around the rotated wheel moves the selection', { afterScroll, afterDrag });
+        ok('Mouse drag around the wheel moves the selection', { afterScroll, afterDrag });
         // Home position, then Music > Songs > the opening collection track by clicking the real buttons.
         for (let i = 0; i < 4; i++) { await page.keyboard.press('Escape'); await page.waitForTimeout(150); }
         for (let i = 0; i < 8; i++) { await page.keyboard.press('ArrowUp'); await page.waitForTimeout(60); }
@@ -126,19 +117,19 @@ function geometry() {
         assert(playing.events.some(event => event.playing === true && event.track?.id === firstTrack.id), 'ipod:state reported the actual opening track playing');
         await page.waitForTimeout(800);
         assert(await page.locator('audio').evaluate(audio=>audio.currentTime) > playing.t + .4, 'native playback time advances');
-        await page.screenshot({ path: path.join(out, 'desk-1440x900-now-playing.png') });
-        ok('Desk centre button plays the opening collection track in JSON order', { track:firstTrack.title, viewAfterMusic, ...playing });
+        await page.screenshot({ path: path.join(out, 'ipod-1440x900-now-playing.png') });
+        ok('Centre button plays the opening collection track in JSON order', { track:firstTrack.title, viewAfterMusic, ...playing });
         if(firstTrack.lyricsNote) {
           await pressCentre(); await pressCentre();
           assert.equal(await page.locator('.lyrics-note').textContent(),firstTrack.lyricsNote);
           assert(await page.locator('.lyrics-note').evaluate(el=>el.nextElementSibling?.classList.contains('lyrics-text')));
-          ok('Early-version lyrics note is separate from the lyric text on the desk');
+          ok('Early-version lyrics note is separate from the lyric text on desktop');
           await pressCentre();
         }
         const menu = await page.locator('.menu-button').boundingBox();
         await page.mouse.click(menu.x + menu.width / 2, menu.y + menu.height / 2); await page.waitForTimeout(400);
         assert.equal(await page.locator(active).getAttribute('data-view'),'songs');
-        ok('MENU button clickable on the desk', await page.locator(active).getAttribute('data-view'));
+        ok('MENU button clickable on desktop', await page.locator(active).getAttribute('data-view'));
         await page.mouse.move(cx + r,cy);
         for(let turn=0;turn<Math.ceil(tracks.length/8)+1 && await selected()<tracks.length-1;turn++) {
           await page.mouse.wheel(0,224); await page.waitForTimeout(70);
@@ -159,18 +150,18 @@ function geometry() {
           assert.equal(await page.locator('.lyrics-text').innerText(),`${tracks[coverIndex].coverOf} cover. Lyrics are not included for covers.`);
           assert(await page.locator('.lyrics-note').isHidden());
           await pressCentre();
-          ok('Desk cover credit renders and cover lyrics are excluded',tracks[coverIndex].title);
+          ok('Desktop cover credit renders and cover lyrics are excluded',tracks[coverIndex].title);
         }
 
-        // Narrow the window: the scene unmounts; widen again: it comes back once.
+        // Resize with the same device and uninterrupted audio; no scene is ever mounted.
         await page.setViewportSize({ width: 800, height: 900 }); await page.waitForTimeout(400);
-        const narrow = await page.evaluate(() => ({ active: document.documentElement.classList.contains('desk-active'), children: document.querySelector('.desk-scene').childElementCount, device: document.querySelector('#ipod').getBoundingClientRect().toJSON(), sw: document.documentElement.scrollWidth, w: innerWidth }));
+        const narrow = await page.evaluate(() => ({ active: document.documentElement.classList.contains('desk-active'), children: document.querySelectorAll('.desk-scene').length, device: document.querySelector('#ipod').getBoundingClientRect().toJSON(), sw: document.documentElement.scrollWidth, w: innerWidth }));
         assert.equal(narrow.active, false); assert.equal(narrow.children, 0); assert.equal(narrow.sw, narrow.w);
         await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(600);
         const wide = await page.evaluate(() => ({ active: document.documentElement.classList.contains('desk-active'), worlds: document.querySelectorAll('.desk-world').length }));
-        assert.equal(wide.active, true); assert.equal(wide.worlds, 1);
+        assert.equal(wide.active, false); assert.equal(wide.worlds, 0);
         assert.equal(await page.evaluate(() => document.querySelector('audio').paused), false, 'music keeps playing through the resize');
-        ok('Resize round-trip: desk removed when narrow, rebuilt once when wide, music uninterrupted', { narrow: narrow.device, wide });
+        ok('Resize round-trip: same device, no desk, music uninterrupted', { narrow: narrow.device, wide });
       }
       await context.close();
     }
@@ -183,7 +174,7 @@ function geometry() {
     page.on('pageerror', error => errors.push(`phone ${error.message}`));
     page.on('console', message => { if (message.type() === 'error') errors.push(`phone ${message.text()}`); });
     await page.goto(`${base}/ipod/`); await page.waitForSelector('.menu-row'); await page.waitForTimeout(800);
-    const phoneState = await page.evaluate(() => ({ active: document.documentElement.classList.contains('desk-active'), children: document.querySelector('.desk-scene').childElementCount, sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight, w: innerWidth, h: innerHeight }));
+    const phoneState = await page.evaluate(() => ({ active: document.documentElement.classList.contains('desk-active'), children: document.querySelectorAll('.desk-scene').length, sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight, w: innerWidth, h: innerHeight }));
     const deskRequests = urls.filter(url => url.includes('/desk/'));
     assert.deepEqual(deskRequests, []); assert.equal(phoneState.active, false); assert.equal(phoneState.children, 0);
     assert.equal(phoneState.sw, phoneState.w); assert.equal(phoneState.sh, phoneState.h);
@@ -198,6 +189,6 @@ function geometry() {
     console.error(error); process.exitCode = 1;
   } finally {
     if (browser) await browser.close();
-    fs.writeFileSync(path.join(out, 'desk-integration-results.json'), JSON.stringify({ base, errors, results }, null, 2));
+    fs.writeFileSync(path.join(out, 'device-integration-results.json'), JSON.stringify({ base, errors, results }, null, 2));
   }
 })();

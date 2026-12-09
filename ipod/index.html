@@ -17,7 +17,6 @@
   <script src="./player.js" defer></script>
 </head>
 <body>
-  <div class="desk-scene" aria-hidden="true"></div>
   <main class="stage">
     <div class="ipod" id="ipod" data-finish="white" data-screen="color" aria-label="Demos &amp; Outtakes music player">
       <div class="face-shine" aria-hidden="true"></div>
@@ -48,27 +47,5 @@
   <audio id="audio" preload="metadata" playsinline></audio>
   <p class="sr-only" id="announcement" aria-live="polite"></p>
   <noscript><div class="no-script">This player needs JavaScript. <a href="../">Back to the album</a></div></noscript>
-  <script>
-    // Desk scene: wide mouse screens only. Phones never download its CSS, JS or images.
-    (() => {
-      const desktop = matchMedia('(min-width: 1024px) and (min-aspect-ratio: 4/3) and (hover: hover)');
-      let started = false;
-      function loadDesk() {
-        if (!desktop.matches || started) return;
-        started = true;
-        const css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = './desk/desk.css';
-        css.onload = () => {
-          const js = document.createElement('script');
-          js.src = './desk/desk.js';
-          document.head.append(js);
-        };
-        document.head.append(css);
-      }
-      desktop.addEventListener('change', loadDesk);
-      loadDesk();
-    })();
-  </script>
 </body>
 </html>

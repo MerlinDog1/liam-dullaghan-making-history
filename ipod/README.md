@@ -7,28 +7,26 @@ remote font loading or Apple logo. The device is drawn in CSS and tiny inline SV
 
 ## Files and integration
 
-- `index.html`: empty `.desk-scene` first in the body, then `main.stage > #ipod.ipod`;
+- `index.html`: `main.stage > #ipod.ipod`;
   one native `<audio preload="metadata">` outside the visible device.
 - `player.css`: white 5th-generation polycarbonate body, chrome edge, matte wheel,
-  LCD, phone stage, black and silver finishes, monochrome display.
+  LCD, shared phone/desktop stage, black and silver finishes, monochrome display.
 - `player.js`: library reader, menu stack, wheel input, queues, playback, photos,
   video, lyrics, clock, settings and Media Session.
 - `fonts/`: two self-hosted OFL font files and complete licenses, below.
 - `icons/`, `manifest.webmanifest`: standalone Home Screen installation assets.
 - `tests/browser-check.cjs`, `tests/webkit-check.cjs`: independent real-browser
-  checks; not loaded by the page. `tests/desk-integration-check.cjs` checks the
-  player on the desk scene and that phones never load the desk.
-- `desk/`: the desktop scene (see `desk/INTEGRATION.md`). A small inline loader
-  at the end of `index.html` adds `desk/desk.css` and `desk/desk.js` only when
-  `(min-width: 1024px) and (min-aspect-ratio: 4/3) and (hover: hover)` matches.
-- The album page links here from the "Demos & outtakes" block above Lyrics
+  checks; not loaded by the page. `tests/device-integration-check.cjs` checks
+  desktop sizing, mouse controls, resizing and that no screen loads a desk scene.
+- The album page links here from the "Play it like it’s 2011" block immediately after the hero/streaming links
   (`#player` in the root `index.html`, thumbnail `assets/player-thumb.webp`).
 
-The device width is **only** `--ipod-w`, defined by the phone stage. Its height is
-`width × 103.5 / 61.8`. All device dimensions derive from `--u: --ipod-w / 100`,
-percentages or viewBox-relative SVGs. Desktop CSS can set `--ipod-w` on `.ipod`
-and position the entire device without changing any internal layout. The empty
-`.desk-scene` has no styling in this stylesheet.
+The device width is **only** `--ipod-w`, shared by phone and desktop. It is
+bounded by viewport width, safe-area-aware height and a 25rem cap. Its height is
+`width × 103.5 / 61.8`. All dimensions derive from `--u: --ipod-w / 100`,
+percentages or viewBox-relative SVGs. Desktop uses the same unrotated, centred
+device; fine mouse pointers get a scroll/drag hint. Touch appearance is unchanged.
+There are no desk assets or conditional desktop loaders.
 
 `window` emits `CustomEvent('ipod:state')` on initial load, track changes, play and
 pause. `event.detail` is `{ playing: boolean, track: object|null, position: seconds }`.
@@ -197,7 +195,7 @@ npm install is required. WebKit is taken from the Playwright cache.
 free -m  # keep at least 2 GiB available before browsers
 node ipod/tests/browser-check.cjs
 node ipod/tests/webkit-check.cjs
-PLAYER_BASE=http://127.0.0.1:4291 node ipod/tests/desk-integration-check.cjs
+PLAYER_BASE=http://127.0.0.1:4291 node ipod/tests/device-integration-check.cjs
 ```
 
 Optional environment variables: `PLAYWRIGHT_CORE`, `CHROME_BIN`, `PLAYER_BASE`,
