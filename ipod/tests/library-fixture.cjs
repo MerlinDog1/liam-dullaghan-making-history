@@ -46,7 +46,8 @@ function readCSV(filename) {
 }
 function collectionContract() {
   const catalog = readCSV(path.join(root, 'music/catalog/demos-and-outtakes.csv'));
-  assert.equal(tracks.length, 85, 'all 85 ReverbNation entries are loaded');
+  assert.equal(catalog.filter(row => row.reverbnationId).length, 85, 'all 85 ReverbNation entries are loaded');
+  assert.equal(tracks.length, 87, '85 ReverbNation entries plus 2 early versions supplied by Liam (10 Dec 2026)');
   assert.deepEqual(tracks.map(t => t.id), catalog.map(row => row.slug), 'JSON follows the reviewed catalogue');
   assert.deepEqual(tracks.map(t => t.track), tracks.map((_,i) => i+1), 'collection numbering is consecutive');
   const album = readCSV(path.join(root, 'music/catalog/making-history.csv'));

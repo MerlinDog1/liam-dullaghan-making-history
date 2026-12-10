@@ -61,7 +61,7 @@ PLAYER_BASE=http://127.0.0.1:4397 node tests/gift-live-handoff.cjs
 Use `PLAYWRIGHT_CORE` for the installed module and `CHROME_BIN` for Chromium when needed.
 The WebKit package must match its cached browser. `QA_OUTPUT` controls the launch/gift-handoff
 reports; `PLAYER_SCREENSHOTS` controls the iPod suites. Launch checks compare the 390×844
-phone to `b1f4e3f`, test both homepage themes, and compare actual HTTP 206 bytes from all 85 MP3s.
+phone to `4dc3251`, test both homepage themes, and compare actual HTTP 206 bytes from all 87 MP3s.
 The live handoff opens the existing test-pressing website but intercepts both sign-up and token
 lookup, so it creates no list row and sends no email. The broader gift matrix below is fully mocked.
 

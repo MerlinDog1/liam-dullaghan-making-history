@@ -13,7 +13,7 @@ fs.mkdirSync(shots, { recursive: true });
 const library = JSON.parse(fs.readFileSync(path.join(root, 'music/library.json')));
 const results = [];
 const pass = (name, detail) => { results.push({ name, detail, pass: true }); console.log('PASS', name); };
-const baseline = process.env.PHONE_BASELINE_REF || 'b1f4e3f';
+const baseline = process.env.PHONE_BASELINE_REF || '4dc3251';
 const baselineFile = name => execFileSync('git', ['show', baseline + ':' + name], { cwd: root });
 const errors = [];
 let browser;
@@ -51,7 +51,7 @@ async function ready(page) {
     fs.readSync(fd, expected, 0, expected.length, start); fs.closeSync(fd);
     assert.deepEqual(Buffer.from(await response.arrayBuffer()), expected, track.id);
   }
-  pass('All 85 MP3 mid-file byte ranges return 206 and exact bytes');
+  pass('All 87 MP3 mid-file byte ranges return 206 and exact bytes');
 
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox'] });
   // Compare before/after in the same browser with fresh storage and reduced motion.
@@ -98,7 +98,7 @@ async function ready(page) {
       assert.equal(await section.evaluate(s => s.previousElementSibling.className), 'hero');
       assert.equal(await section.evaluate(s => s.nextElementSibling.id), 'vinyl');
       assert.match(await section.innerText(), /Play it like it’s 2011/i);
-      assert.match(await section.innerText(), /85 early versions, demos and covers from the archive\./);
+      assert.match(await section.innerText(), /87 early versions, demos and covers from the archive\./);
       const button = page.getByRole('link', { name: 'Open the iPod', exact: true });
       assert.equal(await button.getAttribute('href'), '/ipod/');
       assert.equal(await page.locator('.desktop-nav a[href="/ipod/"]').count(), 1);

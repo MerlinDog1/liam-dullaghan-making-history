@@ -342,3 +342,7 @@ byte-identical. Sources eligible for pass-through are instead required to keep
 their original compressed packets and parameters, with duration remeasured;
 the older re-encoded release need not match byte-for-byte. For encoded sources,
 byte identity can also depend on the ffmpeg/libmp3lame version.
+
+Two early versions are not on ReverbNation: Paradise Beach and I Fell Through the Night Like a Stone, supplied by Liam on
+10 December 2026 and placed in the early-versions block in album order. Like the other early versions, they show the
+album lyrics with the note that the early version may differ.
