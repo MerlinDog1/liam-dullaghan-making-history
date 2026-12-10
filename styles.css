@@ -182,7 +182,7 @@ body.light-mode .desktop-nav {
 .icon-link,
 .panel-socials a,
 .stream-icons a,
-.share-row a {
+.share-row [data-copy-link] {
   display: inline-grid;
   place-items: center;
   width: 38px;
@@ -196,7 +196,7 @@ body.light-mode .desktop-nav {
 .icon-link:hover,
 .panel-socials a:hover,
 .stream-icons a:hover,
-.share-row a:hover {
+.share-row [data-copy-link]:hover {
   border-color: var(--line-strong);
   background: rgb(255 255 255 / 0.1);
 }
@@ -1493,7 +1493,7 @@ body.light-mode .button-secondary {
 
 body.light-mode .icon-link,
 body.light-mode .panel-socials a,
-body.light-mode .share-row a,
+body.light-mode .share-row [data-copy-link],
 body.light-mode .menu-toggle,
 body.light-mode .panel-close {
   background: rgb(21 18 13 / 0.035);
@@ -1502,7 +1502,7 @@ body.light-mode .panel-close {
 body.light-mode .icon-link:hover,
 body.light-mode .panel-socials a:hover,
 body.light-mode .stream-icons a:hover,
-body.light-mode .share-row a:hover {
+body.light-mode .share-row [data-copy-link]:hover {
   background: rgb(21 18 13 / 0.08);
 }
 
@@ -2019,4 +2019,24 @@ a:focus-visible {
     padding-inline: 16px;
     font-size: 0.96rem;
   }
+}
+
+/* Unreleased services stay absent even before JS loads or if the config is unavailable. */
+[data-release-link][hidden] {
+  display: none !important;
+}
+
+/* Keep #stream as a navigation target, without an empty bordered tray. */
+.stream-icons:not(:has([data-release-link]:not([hidden]))) {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  margin-bottom: 0;
+}
+
+.share-row [data-copy-link] {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }

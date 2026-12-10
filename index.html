@@ -12,9 +12,21 @@
       property="og:description"
       content="Fully remastered, featuring three extra tracks from the original sessions."
     />
-    <meta property="og:image" content="./assets/hero-wide.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://liamdullaghan.com/" />
+    <meta property="og:image" content="https://liamdullaghan.com/assets/making-history-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Making History by Liam Dullaghan, with the original black-and-white album photograph" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Liam Dullaghan - Making History" />
+    <meta name="twitter:description" content="Fully remastered, featuring three extra tracks from the original sessions." />
+    <meta name="twitter:image" content="https://liamdullaghan.com/assets/making-history-share.jpg" />
+    <meta name="twitter:image:alt" content="Making History by Liam Dullaghan, with the original black-and-white album photograph" />
+    <link rel="canonical" href="https://liamdullaghan.com/" />
     <title>Liam Dullaghan - Making History</title>
-    <link rel="icon" href="./assets/album-square.jpg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
     <link rel="preload" as="image" href="./assets/live-performance.jpg" />
     <link rel="preload" as="image" href="./assets/pat-fish-demo-poster.jpg" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
@@ -41,13 +53,13 @@
         <a href="#lyrics">Lyrics</a>
         <a href="#press">Press</a>
         <a href="#live">Live</a>
-        <a class="icon-link" href="#" aria-label="Facebook">
+        <a class="icon-link" data-release-link="facebook" hidden aria-label="Facebook">
           <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
         </a>
-        <a class="icon-link" href="#" aria-label="Instagram">
+        <a class="icon-link" data-release-link="instagram" hidden aria-label="Instagram">
           <i class="fa-brands fa-instagram" aria-hidden="true"></i>
         </a>
-        <a class="icon-link" href="mailto:hello@example.com" aria-label="Email Liam Dullaghan">
+        <a class="icon-link" href="mailto:hello@liamdullaghan.com" aria-label="Email Liam Dullaghan">
           <i class="fa-solid fa-envelope" aria-hidden="true"></i>
         </a>
       </nav>
@@ -71,9 +83,9 @@
         <a href="#live">Live</a>
       </nav>
       <div class="panel-socials" aria-label="Social links">
-        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-        <a href="mailto:hello@example.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+        <a data-release-link="facebook" hidden aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+        <a data-release-link="instagram" hidden aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+        <a href="mailto:hello@liamdullaghan.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
       </div>
     </div>
     <div class="scrim" data-scrim></div>
@@ -94,13 +106,15 @@
           </p>
           <p class="eyebrow stream-eyebrow">Streaming everywhere now</p>
           <div class="stream-icons" id="stream" aria-label="Major streaming services">
-            <a href="#" aria-label="Spotify"><i class="fa-brands fa-spotify" aria-hidden="true"></i></a>
-            <a href="#" aria-label="Apple Music"><i class="fa-brands fa-apple" aria-hidden="true"></i></a>
-            <a href="#" aria-label="YouTube Music"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
-            <a href="#" aria-label="Amazon Music"><i class="fa-brands fa-amazon" aria-hidden="true"></i></a>
+            <a data-release-link="spotify" hidden aria-label="Spotify"><i class="fa-brands fa-spotify" aria-hidden="true"></i></a>
+            <a data-release-link="apple" hidden aria-label="Apple Music"><i class="fa-brands fa-apple" aria-hidden="true"></i></a>
+            <a data-release-link="youtube" hidden aria-label="YouTube Music"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            <a data-release-link="amazon" hidden aria-label="Amazon Music"><i class="fa-brands fa-amazon" aria-hidden="true"></i></a>
+            <a data-release-link="tidal" hidden aria-label="Tidal"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3 8 7 4 11 0 7Zm8 0 4 4-4 4-4-4Zm8 0 4 4-4 4-4-4Zm-8 8 4 4-4 4-4-4Z" /></svg></a>
+            <a data-release-link="deezer" hidden aria-label="Deezer"><i class="fa-brands fa-deezer" aria-hidden="true"></i></a>
           </div>
           <div class="hero-actions">
-            <a class="button button-primary button-bandcamp" href="#">
+            <a class="button button-primary button-bandcamp" data-release-link="bandcamp" hidden>
               <img src="./assets/bandcamp-logo.svg" alt="" aria-hidden="true" />
               <span class="button-copy">
                 <span>Buy on Bandcamp</span>
@@ -135,8 +149,7 @@
           <p class="eyebrow">Vinyl pre-order interest</p>
           <h2 id="vinyl-title">Let's dream a dream we can share</h2>
           <p>
-            Have you ever dreamed of owning Making History on vinyl? We are exploring the possibility of releasing a very limited-run vinyl
-            release in the autumn. If you would like to be
+            Have you ever dreamed of owning Making History on vinyl? We are exploring a very limited vinyl run. If you would like to be
             notified when the pre-order goes live, drop your email below. There is no
             obligation to buy. This is just a way to gauge interest and see if it
             is possible. Realistically, we need maybe 100 people on board the dream train to make this a
@@ -165,7 +178,7 @@
           </div>
           <div class="share-row" aria-label="Share links">
             <span>Let's make history. Share this page with your friends.</span>
-            <a href="#" aria-label="Copy page link" data-copy-link><i class="fa-solid fa-link" aria-hidden="true"></i></a>
+            <button type="button" aria-label="Copy page link" data-copy-link><i class="fa-solid fa-link" aria-hidden="true"></i></button>
           </div>
           <section class="pressing-gift" id="pressing-gift" tabindex="-1" aria-labelledby="pressing-note" hidden>
             <p class="eyebrow">A little something for you</p>
@@ -1181,6 +1194,7 @@ Sometimes days go by</p>
       </button>
     </dialog>
 
+    <script type="module" src="./assets/release-links.mjs"></script>
     <script src="./script.js"></script>
   </body>
 </html>

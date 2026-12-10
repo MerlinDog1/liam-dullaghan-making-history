@@ -88,3 +88,59 @@ Checks cover new/existing sign-ups, server and browser validation, honeypot, bot
 network/server errors, malformed links, clipboard denial, reduced motion, both themes and mobile/desktop screenshots.
 The script distinguishes expected HTTP failure messages in negative tests from unexpected console errors.
 Preview sign-ups use the REAL vinyl list. Keep automated QA intercepted; never submit a test registration to the live backend. Do not push this preview branch to `main` before release approval.
+
+## Release links and launch-day update
+
+All nine external service URLs live in **`assets/links.json`**. Empty strings hide
+those buttons, including both mobile/desktop social icons. The copy-page button
+remains a real button. The browser validates URLs using the same domain allowlist
+as the CLI; unavailable/malformed config fails closed. Nothing needs a build step.
+
+From this checkout (or call the tool by its absolute path):
+
+```bash
+node tools/set-links.mjs --help
+node tools/set-links.mjs --spotify 'https://open.spotify.com/album/REAL_ALBUM_ID' --apple 'https://music.apple.com/gb/album/REAL_ALBUM_ID' --dry-run
+```
+
+Replace the illustrative URLs with the actual **album** links, then remove `--dry-run`
+to write. Flags: `--spotify`, `--apple`, `--youtube`, `--amazon`, `--tidal`, `--deezer`,
+`--bandcamp`, `--facebook`, `--instagram`. Pass several at once; omitted keys keep
+their current values. `--bandcamp ''` clears/hides that button. HTTPS and the actual
+service domain are required (no URL shorteners except the explicitly allowed
+YouTube/Deezer service hosts, credentials, lookalike domains or custom ports).
+Review `assets/release-links.mjs` for the precise allowlist. Prefer the normal
+share-page URLs rather than opaque redirects.
+
+The tool is atomic: if any URL is invalid it writes nothing. It does not open URLs,
+commit, push, publish or deploy. Verify each real album URL in the service before
+setting it; hostname validation cannot prove an album is released or the right one.
+Do not substitute test URLs in the committed release config.
+
+For Friday 11 December 2026, 00:00 UK (GMT/UTC):
+
+1. Collect the real album links as the services become available.
+2. Run the command with those links; leave unavailable services blank.
+3. Run `git diff -- assets/links.json` and the release suite below against the preview server.
+4. Commit on the release branch and refresh the isolated preview for review.
+5. Publish to GitHub Pages/main only on the owner's explicit go-live instruction.
+   Keep `CNAME` as `liamdullaghan.com`; never copy preview-only noindex directives to main.
+
+Release checks (all Supabase calls intercepted, CLI fixtures in a temporary directory):
+
+```bash
+PLAYER_BASE=http://127.0.0.1:4397 node tests/release-links.cjs
+```
+
+Use the same `PLAYWRIGHT_CORE`, `CHROME_BIN`, `QA_OUTPUT` overrides as above. Checks
+cover empty/filled/partial/invalid/unavailable config, both themes, mobile social links,
+no-JS hidden controls, HTTPS/domain validation, atomic writes, clearing, email links,
+copying, share metadata, and the 1200×630 share image/32px favicon/180px touch icon.
+
+Contact links are `mailto:hello@liamdullaghan.com`; forwarding is configured separately.
+Share metadata deliberately uses the absolute production address
+`https://liamdullaghan.com/assets/making-history-share.jpg`, canonical and `og:url`
+`https://liamdullaghan.com/`. The preview contains the new JPEG, but social crawlers
+following the production image URL will not see it until the approved live release.
+The share artwork uses the supplied original cover photograph with uncropped album
+and artist text; it is not an audio upload.
