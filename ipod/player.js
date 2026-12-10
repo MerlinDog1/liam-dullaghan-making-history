@@ -520,6 +520,7 @@
   }, { passive: false });
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target && event.target.closest && event.target.closest('a[href]')) return; // let links (Back to the homepage) work
     const actions = { Enter: 'select', Escape: 'menu', Backspace: 'menu', ' ': 'play' };
     if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(event.key)) {
       event.preventDefault(); if (interact()) return; rotate(['ArrowDown', 'ArrowRight'].includes(event.key) ? 1 : -1, event.repeat);
