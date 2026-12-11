@@ -8,7 +8,7 @@ Static album artist landing page for the remastered release of `Making History`.
 - Mobile hamburger menu with a side panel.
 - Hero using supplied typographic mask SVGs for desktop and mobile.
 - Streaming links, Bandcamp CTA, vinyl interest signup, live response counter, share row, and Shakespeare Road section.
-- "Play it like it’s 2011: Demos & Outtakes" block immediately after the hero/streaming links, linking to the pocket player at `/ipod/`.
+- "Demos & Outtakes" block immediately after the hero/streaming links, linking to the pocket player at `/ipod/`.
 
 ## Pocket player
 

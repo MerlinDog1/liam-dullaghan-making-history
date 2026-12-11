@@ -18,7 +18,7 @@ remote font loading or Apple logo. The device is drawn in CSS and tiny inline SV
 - `tests/browser-check.cjs`, `tests/webkit-check.cjs`: independent real-browser
   checks; not loaded by the page. `tests/device-integration-check.cjs` checks
   desktop sizing, mouse controls, resizing and that no screen loads a desk scene.
-- The album page links here from the "Play it like it’s 2011" block immediately after the hero/streaming links
+- The album page links here from the "Demos & Outtakes" block immediately after the hero/streaming links
   (`#player` in the root `index.html`, thumbnail `assets/player-thumb.webp`).
 
 The device width is **only** `--ipod-w`, shared by phone and desktop. It is

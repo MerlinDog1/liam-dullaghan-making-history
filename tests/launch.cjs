@@ -98,7 +98,8 @@ async function ready(page) {
       // owner 11 Dec 2026: vinyl sits above the iPod (hero, vinyl, iPod)
       assert.equal(await section.evaluate(s => s.previousElementSibling.id), 'vinyl');
       assert.equal(await section.evaluate(s => s.previousElementSibling.previousElementSibling.className), 'hero');
-      assert.match(await section.innerText(), /Play it like it’s 2011/i);
+      // owner 11 Dec 2026: the 'Play it like it's 2011' kicker is removed
+      assert.doesNotMatch(await section.innerText(), /Play it like it’s 2011/i);
       assert.match(await section.innerText(), /87 early versions, demos and covers from the archive\./);
       const button = page.getByRole('link', { name: 'Open the iPod', exact: true });
       assert.equal(await button.getAttribute('href'), '/ipod/');
