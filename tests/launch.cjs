@@ -95,8 +95,9 @@ async function ready(page) {
       await section.scrollIntoViewIfNeeded();
       await page.evaluate(() => { const y = document.querySelector('#player').getBoundingClientRect().top + scrollY - 80; scrollTo({ top: y, behavior: 'instant' }); });
       await page.locator('#player img').evaluate(i => i.decode());
-      assert.equal(await section.evaluate(s => s.previousElementSibling.className), 'hero');
-      assert.equal(await section.evaluate(s => s.nextElementSibling.id), 'vinyl');
+      // owner 11 Dec 2026: vinyl sits above the iPod (hero, vinyl, iPod)
+      assert.equal(await section.evaluate(s => s.previousElementSibling.id), 'vinyl');
+      assert.equal(await section.evaluate(s => s.previousElementSibling.previousElementSibling.className), 'hero');
       assert.match(await section.innerText(), /Play it like it’s 2011/i);
       assert.match(await section.innerText(), /87 early versions, demos and covers from the archive\./);
       const button = page.getByRole('link', { name: 'Open the iPod', exact: true });
